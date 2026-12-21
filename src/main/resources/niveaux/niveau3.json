@@ -1,0 +1,56 @@
+{
+  "id": "niveau3",
+  "titre": "Niveau 3 - Boucles",
+  "questions": [
+    {
+      "id": "n3-q1",
+      "type": "TROUS",
+      "enonce": "Cette boucle doit afficher les nombres de 0 à 4.",
+      "points": 10,
+      "indice": "On s'arrête avant 5, et on ajoute 1 à i à chaque tour.",
+      "explication": "La boucle for continue tant que i < 5. i++ ajoute 1 à i à chaque tour.",
+      "texte": "for (int i = 0; i ___ 5; i___) {\n    System.out.println(i);\n}",
+      "reponses": [["<"], ["++"]]
+    },
+    {
+      "id": "n3-q2",
+      "type": "TROUS",
+      "enonce": "Écris la boucle qui tourne TANT QUE i est plus petit que 3.",
+      "points": 10,
+      "indice": "« Tant que » en anglais.",
+      "explication": "while répète son bloc tant que la condition est vraie.",
+      "texte": "int i = 0;\n___ (i < 3) {\n    i++;\n}",
+      "reponses": [["while"]]
+    },
+    {
+      "id": "n3-q3",
+      "type": "TROUS",
+      "enonce": "Cette boucle doit compter à rebours de 10 à 1.",
+      "points": 10,
+      "indice": "C'est le contraire de ++.",
+      "explication": "i-- enlève 1 à i à chaque tour : 10, 9, 8... jusqu'à 1.",
+      "texte": "for (int i = 10; i > 0; i___) {\n    System.out.println(i);\n}",
+      "reponses": [["--"]]
+    },
+    {
+      "id": "n3-q4",
+      "type": "TROUS",
+      "enonce": "Arrête la boucle dès que i vaut 5.",
+      "points": 10,
+      "indice": "Le mot anglais pour « casser ».",
+      "explication": "break arrête immédiatement la boucle en cours.",
+      "texte": "for (int i = 0; i < 100; i++) {\n    if (i == 5) {\n        ___;\n    }\n}",
+      "reponses": [["break"]]
+    },
+    {
+      "id": "n3-q5",
+      "type": "TROUS",
+      "enonce": "Ajoute i à la somme à chaque tour de boucle.",
+      "points": 10,
+      "indice": "Un opérateur qui veut dire « ajouter à ce qui existe déjà ».",
+      "explication": "somme += i veut dire somme = somme + i. Ici, somme vaut 1 + 2 + 3 = 6 à la fin.",
+      "texte": "int somme = 0;\nfor (int i = 1; i <= 3; i++) {\n    somme ___ i;\n}",
+      "reponses": [["+="]]
+    }
+  ]
+}

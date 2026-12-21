@@ -1,0 +1,56 @@
+{
+  "id": "niveau5",
+  "titre": "Niveau 5 - Méthodes",
+  "questions": [
+    {
+      "id": "n5-q1",
+      "type": "TROUS",
+      "enonce": "Cette méthode ne renvoie rien.",
+      "points": 10,
+      "indice": "Le mot anglais pour « vide ».",
+      "explication": "void veut dire que la méthode ne renvoie aucune valeur : elle fait juste une action.",
+      "texte": "public static ___ direBonjour() {\n    System.out.println(\"Bonjour\");\n}",
+      "reponses": [["void"]]
+    },
+    {
+      "id": "n5-q2",
+      "type": "TROUS",
+      "enonce": "La méthode doit renvoyer le carré de x.",
+      "points": 10,
+      "indice": "Le mot anglais pour « renvoyer ».",
+      "explication": "return renvoie une valeur à celui qui a appelé la méthode, et arrête la méthode.",
+      "texte": "public static int carre(int x) {\n    ___ x * x;\n}",
+      "reponses": [["return"]]
+    },
+    {
+      "id": "n5-q3",
+      "type": "TROUS",
+      "enonce": "Le paramètre a doit être un nombre entier.",
+      "points": 10,
+      "indice": "Le même type que pour b.",
+      "explication": "Chaque paramètre a un type : ici les deux sont des int.",
+      "texte": "public static int additionner(___ a, int b) {\n    return a + b;\n}",
+      "reponses": [["int"]]
+    },
+    {
+      "id": "n5-q4",
+      "type": "TROUS",
+      "enonce": "Appelle la méthode additionner avec 3 et 4.",
+      "points": 10,
+      "indice": "On écrit simplement le nom de la méthode.",
+      "explication": "Pour appeler une méthode, on écrit son nom suivi des valeurs entre parenthèses. resultat vaudra 7.",
+      "texte": "int resultat = ___(3, 4);",
+      "reponses": [["additionner"]]
+    },
+    {
+      "id": "n5-q5",
+      "type": "TROUS",
+      "enonce": "Cette méthode renvoie vrai ou faux.",
+      "points": 10,
+      "indice": "Le type de true et false.",
+      "explication": "La méthode renvoie un boolean : n % 2 == 0 est vrai si n est pair.",
+      "texte": "public static ___ estPair(int n) {\n    return n % 2 == 0;\n}",
+      "reponses": [["boolean"]]
+    }
+  ]
+}
