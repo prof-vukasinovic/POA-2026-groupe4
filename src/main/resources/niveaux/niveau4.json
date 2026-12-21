@@ -1,0 +1,56 @@
+{
+  "id": "niveau4",
+  "titre": "Niveau 4 - Tableaux",
+  "questions": [
+    {
+      "id": "n4-q1",
+      "type": "TROUS",
+      "enonce": "Crée un tableau de 5 entiers.",
+      "points": 10,
+      "indice": "Le même mot que pour créer un objet.",
+      "explication": "new crée le tableau en mémoire. Sa taille (5) est fixée à la création.",
+      "texte": "int[] notes = ___ int[5];",
+      "reponses": [["new"]]
+    },
+    {
+      "id": "n4-q2",
+      "type": "TROUS",
+      "enonce": "Récupère le premier élément du tableau.",
+      "points": 10,
+      "indice": "En Java, on compte à partir de...",
+      "explication": "Les cases d'un tableau sont numérotées à partir de 0 : notes[0] est le premier élément.",
+      "texte": "int premier = notes[___];",
+      "reponses": [["0"]]
+    },
+    {
+      "id": "n4-q3",
+      "type": "TROUS",
+      "enonce": "Parcours toutes les cases du tableau.",
+      "points": 10,
+      "indice": "Le mot anglais pour « longueur ».",
+      "explication": "notes.length donne la taille du tableau. Sans parenthèses : c'est un attribut, pas une méthode.",
+      "texte": "for (int i = 0; i < notes.___; i++) {\n    System.out.println(notes[i]);\n}",
+      "reponses": [["length"]]
+    },
+    {
+      "id": "n4-q4",
+      "type": "TROUS",
+      "enonce": "Affiche chaque jour avec une boucle « pour chaque ».",
+      "points": 10,
+      "indice": "Le symbole qui sépare la variable du tableau, à lire « dans ».",
+      "explication": "for (String jour : jours) se lit « pour chaque jour dans jours ».",
+      "texte": "String[] jours = {\"lundi\", \"mardi\"};\nfor (String jour ___ jours) {\n    System.out.println(jour);\n}",
+      "reponses": [[":"]]
+    },
+    {
+      "id": "n4-q5",
+      "type": "TROUS",
+      "enonce": "Récupère le dernier élément du tableau.",
+      "points": 10,
+      "indice": "Le dernier numéro est la taille moins...",
+      "explication": "Le dernier élément est à la case length - 1, car on compte à partir de 0.",
+      "texte": "int[] t = {4, 7, 9};\nint dernier = t[t.length ___ 1];",
+      "reponses": [["-"]]
+    }
+  ]
+}

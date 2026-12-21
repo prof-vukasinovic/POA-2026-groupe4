@@ -1,0 +1,56 @@
+{
+  "id": "niveau2",
+  "titre": "Niveau 2 - Conditions et opérateurs",
+  "questions": [
+    {
+      "id": "n2-q1",
+      "type": "TROUS",
+      "enonce": "Affiche Majeur si age vaut 18 ou plus, sinon affiche Mineur.",
+      "points": 10,
+      "indice": "Premier trou : « supérieur ou égal ». Deuxième trou : le mot-clé pour « sinon ».",
+      "explication": ">= veut dire « supérieur ou égal ». else (« sinon ») s'exécute quand la condition du if est fausse.",
+      "texte": "if (age ___ 18) {\n    System.out.println(\"Majeur\");\n} ___ {\n    System.out.println(\"Mineur\");\n}",
+      "reponses": [[">="], ["else"]]
+    },
+    {
+      "id": "n2-q2",
+      "type": "TROUS",
+      "enonce": "La condition doit être vraie seulement si x vaut 1 ET y vaut 2.",
+      "points": 10,
+      "indice": "Le « ET logique » s'écrit avec deux symboles identiques.",
+      "explication": "&& (ET) est vrai seulement si les deux conditions sont vraies.",
+      "texte": "if (x == 1 ___ y == 2) {\n    System.out.println(\"OK\");\n}",
+      "reponses": [["&&"]]
+    },
+    {
+      "id": "n2-q3",
+      "type": "TROUS",
+      "enonce": "La note est invalide si elle est plus petite que 0 OU plus grande que 20.",
+      "points": 10,
+      "indice": "Le « OU logique » s'écrit avec deux barres verticales.",
+      "explication": "|| (OU) est vrai dès qu'une des deux conditions est vraie.",
+      "texte": "if (note < 0 ___ note > 20) {\n    System.out.println(\"Note invalide\");\n}",
+      "reponses": [["||"]]
+    },
+    {
+      "id": "n2-q4",
+      "type": "TROUS",
+      "enonce": "Pour comparer deux textes, quelle méthode faut-il utiliser ?",
+      "points": 10,
+      "indice": "Ce n'est pas ==. C'est une méthode qui veut dire « est égal à » en anglais.",
+      "explication": "Pour comparer deux String, on utilise toujours equals. == compare l'emplacement en mémoire, pas le contenu.",
+      "texte": "if (mot.___(\"java\")) {\n    System.out.println(\"Trouvé\");\n}",
+      "reponses": [["equals"]]
+    },
+    {
+      "id": "n2-q5",
+      "type": "TROUS",
+      "enonce": "Calcule le reste de la division de 10 par 3.",
+      "points": 10,
+      "indice": "C'est le symbole du pourcentage.",
+      "explication": "% (modulo) donne le reste d'une division entière : 10 % 3 vaut 1.",
+      "texte": "int reste = 10 ___ 3;",
+      "reponses": [["%"]]
+    }
+  ]
+}

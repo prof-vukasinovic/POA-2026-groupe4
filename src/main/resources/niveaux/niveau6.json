@@ -1,0 +1,56 @@
+{
+  "id": "niveau6",
+  "titre": "Niveau 6 - Classes, objets et héritage",
+  "questions": [
+    {
+      "id": "n6-q1",
+      "type": "TROUS",
+      "enonce": "Crée un nouvel objet Chien.",
+      "points": 10,
+      "indice": "Le mot-clé qui fabrique un objet.",
+      "explication": "new crée un objet à partir d'une classe et appelle son constructeur.",
+      "texte": "Chien rex = ___ Chien();",
+      "reponses": [["new"]]
+    },
+    {
+      "id": "n6-q2",
+      "type": "TROUS",
+      "enonce": "Chat doit hériter de Animal.",
+      "points": 10,
+      "indice": "Le mot anglais pour « étend ».",
+      "explication": "extends fait hériter une classe d'une autre : Chat récupère tout ce que Animal possède.",
+      "texte": "public class Chat ___ Animal {\n}",
+      "reponses": [["extends"]]
+    },
+    {
+      "id": "n6-q3",
+      "type": "TROUS",
+      "enonce": "Range le paramètre nom dans l'attribut nom.",
+      "points": 10,
+      "indice": "Le mot-clé qui veut dire « cet objet-ci ».",
+      "explication": "this.nom désigne l'attribut de l'objet, nom tout seul désigne le paramètre.",
+      "texte": "public class Chien {\n    private String nom;\n    public Chien(String nom) {\n        ___.nom = nom;\n    }\n}",
+      "reponses": [["this"]]
+    },
+    {
+      "id": "n6-q4",
+      "type": "TROUS",
+      "enonce": "Animal est une classe incomplète qu'on ne peut pas créer directement.",
+      "points": 10,
+      "indice": "Le même mot que devant la méthode cri.",
+      "explication": "Une classe abstract ne peut pas être créée avec new. Ses méthodes abstract sont écrites par les classes filles.",
+      "texte": "public ___ class Animal {\n    public abstract String cri();\n}",
+      "reponses": [["abstract"]]
+    },
+    {
+      "id": "n6-q5",
+      "type": "TROUS",
+      "enonce": "Indique que Chat réécrit la méthode cri de Animal.",
+      "points": 10,
+      "indice": "Une annotation qui commence par @.",
+      "explication": "@Override indique qu'on réécrit une méthode de la classe mère. Java vérifie qu'elle existe bien.",
+      "texte": "public class Chat extends Animal {\n    ___\n    public String cri() {\n        return \"Miaou\";\n    }\n}",
+      "reponses": [["@Override"]]
+    }
+  ]
+}
