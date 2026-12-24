@@ -25,9 +25,7 @@ public class QuestionFactory {
                 return creerQuestionATrous(json);
 
             case "QCM":
-                // à faire par Ilham : return creerQCM(json);
-                logger.warn("QCM pas encore géré, question {} ignorée", json.get("id"));
-                return null;
+               return creerQCM(json);
 
             default:
                 logger.warn("Type de question inconnu : {}", type);
@@ -66,4 +64,41 @@ public class QuestionFactory {
 
         return new QuestionATrous(id, enonce, points, indice, explication, texte, reponses);
     }
+
+
+//ILHAM
+    private static QCM creerQCM(JsonObject json) {
+
+    String id = json.get("id").getAsString();
+    String enonce = json.get("enonce").getAsString();
+    int points = json.get("points").getAsInt();
+
+    String indice = "";
+    if (json.has("indice")) {
+        indice = json.get("indice").getAsString();
+    }
+
+    String explication = "";
+    if (json.has("explication")) {
+        explication = json.get("explication").getAsString();
+    }
+
+    List<String> propositions = new ArrayList<>();
+    JsonArray tableauPropositions = json.getAsJsonArray("propositions");
+
+    for (JsonElement element : tableauPropositions) {
+        propositions.add(element.getAsString());
+    }
+
+    List<String> bonnesReponses = new ArrayList<>();
+    JsonArray tableauReponses = json.getAsJsonArray("bonnesReponses");
+
+    for (JsonElement element : tableauReponses) {
+        bonnesReponses.add(element.getAsString());
+    }
+
+    return new QCM(id, enonce, indice, explication, points,
+            propositions, bonnesReponses);
+}
+
 }
