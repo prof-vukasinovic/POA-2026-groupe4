@@ -1,3 +1,4 @@
+
 {
   "id": "niveau2",
   "titre": "Niveau 2 - Conditions et opérateurs",
@@ -38,7 +39,7 @@
       "enonce": "Pour comparer deux textes, quelle méthode faut-il utiliser ?",
       "points": 10,
       "indice": "Ce n'est pas ==. C'est une méthode qui veut dire « est égal à » en anglais.",
-      "explication": "Pour comparer deux String, on utilise toujours equals. == compare l'emplacement en mémoire, pas le contenu.",
+      "explication": "Pour comparer deux String, on utilise equals. == compare les références, pas le contenu.",
       "texte": "if (mot.___(\"java\")) {\n    System.out.println(\"Trouvé\");\n}",
       "reponses": [["equals"]]
     },
@@ -51,6 +52,85 @@
       "explication": "% (modulo) donne le reste d'une division entière : 10 % 3 vaut 1.",
       "texte": "int reste = 10 ___ 3;",
       "reponses": [["%"]]
+    },
+    {
+      "id": "n2-q6",
+      "type": "QCM",
+      "enonce": "Quelle est la valeur de resultat après ce code ? int age = 20; boolean permis = false; int resultat; if (age >= 18 && permis) { resultat = 1; } else { resultat = 0; }",
+      "points": 10,
+      "indice": "Une condition avec && doit être vraie des deux côtés.",
+      "explication": "age >= 18 est vrai, mais permis est faux. Avec &&, les deux conditions doivent être vraies. Le else est donc exécuté et resultat vaut 0.",
+      "propositions": [
+        "1",
+        "0",
+        "18",
+        "Le programme provoque une erreur"
+      ],
+      "bonnesReponses": ["0"]
+    },
+    {
+      "id": "n2-q7",
+      "type": "QCM",
+      "enonce": "Quelle expression permet de vérifier que x est différent de 10 ?",
+      "points": 10,
+      "indice": "C'est l'opérateur qui signifie « différent de ».",
+      "explication": "L'opérateur != signifie « différent de ». L'expression x != 10 est vraie lorsque x n'est pas égal à 10.",
+      "propositions": [
+        "x =! 10",
+        "x != 10",
+        "x <> 10",
+        "x == !10"
+      ],
+      "bonnesReponses": ["x != 10"]
+    },
+    {
+      "id": "n2-q8",
+      "type": "QCM",
+      "enonce": "Quelles valeurs peuvent rendre cette condition vraie ? (x > 5 || x < 2)",
+      "points": 10,
+      "indice": "Avec ||, une seule des deux conditions doit être vraie.",
+      "explication": "La condition est vraie si x est strictement supérieur à 5 ou strictement inférieur à 2. Les valeurs 1 et 6 conviennent.",
+      "propositions": [
+        "1",
+        "3",
+        "5",
+        "6"
+      ],
+      "bonnesReponses": ["1", "6"]
+    },
+    {
+      "id": "n2-q9",
+      "type": "QCM",
+      "enonce": "Quel est le résultat de cette expression : !(10 > 5) ?",
+      "points": 10,
+      "indice": "Le symbole ! inverse une valeur booléenne.",
+      "explication": "10 > 5 est vrai. L'opérateur ! inverse ce résultat : !true donne false.",
+      "propositions": [
+        "true",
+        "false",
+        "10",
+        "Une erreur de syntaxe"
+      ],
+      "bonnesReponses": ["false"]
+    },
+    {
+      "id": "n2-q10",
+      "type": "QCM",
+      "enonce": "Quelles affirmations concernant les conditions en Java sont correctes ?",
+      "points": 10,
+      "indice": "Pense aux types de résultats des comparaisons et à la structure if / else if / else.",
+      "explication": "Une comparaison produit un résultat booléen. Un if peut être suivi de else if et de else. Le bloc else est facultatif.",
+      "propositions": [
+        "Une condition utilisée dans un if doit être de type boolean.",
+        "L'opérateur == permet de comparer deux valeurs primitives.",
+        "Un bloc else est obligatoire après chaque if.",
+        "On peut utiliser plusieurs else if dans une même structure."
+      ],
+      "bonnesReponses": [
+        "Une condition utilisée dans un if doit être de type boolean.",
+        "L'opérateur == permet de comparer deux valeurs primitives.",
+        "On peut utiliser plusieurs else if dans une même structure."
+      ]
     }
   ]
 }

@@ -1,3 +1,4 @@
+
 package fr.javalearning.model;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,6 +17,7 @@ class NiveauLoaderTest {
         Niveau niveau = NiveauLoader.chargerNiveau("/niveaux/niveau1.json");
         assertNotNull(niveau);
         assertEquals("niveau1", niveau.getId());
+
         // 5 textes à trous + 5 QCM
         assertEquals(10, niveau.getNbQuestions());
         assertEquals(100, niveau.getScoreMax());
@@ -44,24 +46,32 @@ class NiveauLoaderTest {
 
     @Test
     void testChaqueNiveau() {
-        // chaque niveau : 5 textes à trous, avec indice et explication
+        // Chaque niveau : 5 textes à trous et 5 QCM
         for (Niveau niveau : NiveauLoader.chargerTous()) {
+
+            assertEquals(10, niveau.getNbQuestions());
+            assertEquals(100, niveau.getScoreMax());
+
             int nbTrous = 0;
+
             for (Question q : niveau.getQuestions()) {
                 if (q instanceof QuestionATrous) {
                     nbTrous++;
                 }
+
                 assertFalse(q.getIndice().isEmpty());
                 assertFalse(q.getExplication().isEmpty());
             }
+
             assertEquals(5, nbTrous);
         }
     }
 
     @Test
     void testIdDifferents() {
-        // deux questions ne doivent pas avoir le même id
+        // Deux questions ne doivent pas avoir le même id
         List<String> ids = new ArrayList<>();
+
         for (Niveau niveau : NiveauLoader.chargerTous()) {
             for (Question q : niveau.getQuestions()) {
                 assertFalse(ids.contains(q.getId()));

@@ -1,3 +1,4 @@
+
 {
   "id": "niveau3",
   "titre": "Niveau 3 - Boucles",
@@ -51,6 +52,84 @@
       "explication": "somme += i veut dire somme = somme + i. Ici, somme vaut 1 + 2 + 3 = 6 à la fin.",
       "texte": "int somme = 0;\nfor (int i = 1; i <= 3; i++) {\n    somme ___ i;\n}",
       "reponses": [["+="]]
+    },
+    {
+      "id": "n3-q6",
+      "type": "QCM",
+      "enonce": "Combien de fois cette boucle affiche-t-elle Bonjour ? for (int i = 0; i < 4; i++) { System.out.println(\"Bonjour\"); }",
+      "points": 10,
+      "indice": "Compte les valeurs prises par i avant que la condition devienne fausse.",
+      "explication": "i prend successivement les valeurs 0, 1, 2 et 3. La boucle s'exécute donc 4 fois.",
+      "propositions": [
+        "3 fois",
+        "4 fois",
+        "5 fois",
+        "Une seule fois"
+      ],
+      "bonnesReponses": ["4 fois"]
+    },
+    {
+      "id": "n3-q7",
+      "type": "QCM",
+      "enonce": "Que se passe-t-il si la condition d'une boucle while est fausse dès le départ ?",
+      "points": 10,
+      "indice": "La boucle vérifie sa condition avant d'exécuter son contenu.",
+      "explication": "Une boucle while teste d'abord sa condition. Si elle est fausse dès le début, son bloc n'est jamais exécuté.",
+      "propositions": [
+        "Le bloc s'exécute une fois.",
+        "Le bloc ne s'exécute jamais.",
+        "Le programme s'arrête définitivement.",
+        "Le bloc s'exécute deux fois."
+      ],
+      "bonnesReponses": ["Le bloc ne s'exécute jamais."]
+    },
+    {
+      "id": "n3-q8",
+      "type": "QCM",
+      "enonce": "Quel sera le résultat affiché par ce code ? int somme = 0; for (int i = 1; i <= 3; i++) { somme += i; } System.out.println(somme);",
+      "points": 10,
+      "indice": "Additionne les valeurs successives de i.",
+      "explication": "La boucle ajoute 1, puis 2, puis 3 à somme. Le résultat final est 1 + 2 + 3 = 6.",
+      "propositions": [
+        "3",
+        "5",
+        "6",
+        "7"
+      ],
+      "bonnesReponses": ["6"]
+    },
+    {
+      "id": "n3-q9",
+      "type": "QCM",
+      "enonce": "À quoi sert l'instruction continue dans une boucle ?",
+      "points": 10,
+      "indice": "Contrairement à break, elle ne met pas fin à toute la boucle.",
+      "explication": "continue ignore le reste du bloc pour l'itération actuelle et passe directement à l'itération suivante.",
+      "propositions": [
+        "Elle arrête définitivement la boucle.",
+        "Elle recommence le programme depuis le début.",
+        "Elle passe directement à l'itération suivante.",
+        "Elle termine la méthode."
+      ],
+      "bonnesReponses": ["Elle passe directement à l'itération suivante."]
+    },
+    {
+      "id": "n3-q10",
+      "type": "QCM",
+      "enonce": "Quelles situations peuvent provoquer une boucle infinie ?",
+      "points": 10,
+      "indice": "Une boucle infinie continue lorsque sa condition reste toujours vraie.",
+      "explication": "Si i reste toujours égal à 0, la condition i < 5 reste vraie. Une boucle while(true) sans mécanisme d'arrêt peut également continuer indéfiniment.",
+      "propositions": [
+        "Une boucle while(true) sans instruction d'arrêt.",
+        "Une boucle for dont la variable de contrôle n'évolue jamais alors que sa condition reste vraie.",
+        "Une boucle for qui se termine lorsque i atteint 5.",
+        "Une boucle while dont la condition devient fausse."
+      ],
+      "bonnesReponses": [
+        "Une boucle while(true) sans instruction d'arrêt.",
+        "Une boucle for dont la variable de contrôle n'évolue jamais alors que sa condition reste vraie."
+      ]
     }
   ]
 }

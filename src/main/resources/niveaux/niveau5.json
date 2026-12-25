@@ -1,3 +1,4 @@
+
 {
   "id": "niveau5",
   "titre": "Niveau 5 - Méthodes",
@@ -51,6 +52,89 @@
       "explication": "La méthode renvoie un boolean : n % 2 == 0 est vrai si n est pair.",
       "texte": "public static ___ estPair(int n) {\n    return n % 2 == 0;\n}",
       "reponses": [["boolean"]]
+    },
+    {
+      "id": "n5-q6",
+      "type": "QCM",
+      "enonce": "Quel résultat sera retourné par cette méthode ? public static int multiplier(int a, int b) { return a * b; } Si on appelle multiplier(3, 4).",
+      "points": 10,
+      "indice": "La méthode effectue une multiplication.",
+      "explication": "La méthode reçoit 3 et 4, puis retourne leur produit : 3 * 4 = 12.",
+      "propositions": [
+        "7",
+        "12",
+        "34",
+        "1"
+      ],
+      "bonnesReponses": ["12"]
+    },
+    {
+      "id": "n5-q7",
+      "type": "QCM",
+      "enonce": "Dans cette déclaration, quels sont les paramètres de la méthode ? public static int calculer(int a, int b).",
+      "points": 10,
+      "indice": "Ce sont les variables déclarées entre les parenthèses.",
+      "explication": "Les paramètres sont a et b. Le mot int indique leur type.",
+      "propositions": [
+        "calculer et int",
+        "a et b",
+        "public et static",
+        "Uniquement a"
+      ],
+      "bonnesReponses": ["a et b"]
+    },
+    {
+      "id": "n5-q8",
+      "type": "QCM",
+      "enonce": "Que signifie la surcharge de méthodes en Java ?",
+      "points": 10,
+      "indice": "On peut utiliser le même nom avec des paramètres différents.",
+      "explication": "La surcharge permet de définir plusieurs méthodes ayant le même nom, mais des listes de paramètres différentes.",
+      "propositions": [
+        "Définir plusieurs méthodes avec le même nom et des paramètres différents.",
+        "Définir plusieurs méthodes avec exactement la même signature.",
+        "Créer une méthode sans nom.",
+        "Supprimer une méthode existante."
+      ],
+      "bonnesReponses": [
+        "Définir plusieurs méthodes avec le même nom et des paramètres différents."
+      ]
+    },
+    {
+      "id": "n5-q9",
+      "type": "QCM",
+      "enonce": "Où peut-on accéder à une variable locale déclarée à l'intérieur d'une méthode ?",
+      "points": 10,
+      "indice": "Pense à l'endroit où cette variable est déclarée.",
+      "explication": "Une variable locale est accessible uniquement dans le bloc où elle est déclarée, sous réserve de sa portée.",
+      "propositions": [
+        "Dans toutes les classes du projet.",
+        "Uniquement dans le bloc où elle est déclarée.",
+        "Dans toutes les méthodes de la classe.",
+        "Dans toutes les méthodes static."
+      ],
+      "bonnesReponses": [
+        "Uniquement dans le bloc où elle est déclarée."
+      ]
+    },
+    {
+      "id": "n5-q10",
+      "type": "QCM",
+      "enonce": "Quelles affirmations concernant les méthodes Java sont correctes ?",
+      "points": 10,
+      "indice": "Pense au type de retour et à l'utilisation de return.",
+      "explication": "Une méthode peut recevoir plusieurs paramètres. Une méthode déclarée void ne renvoie pas de valeur. Une méthode déclarée int doit retourner une valeur compatible avec int sur tous ses chemins d'exécution.",
+      "propositions": [
+        "Une méthode peut avoir plusieurs paramètres.",
+        "Une méthode déclarée void doit obligatoirement retourner un int.",
+        "Une méthode déclarée int doit retourner une valeur entière.",
+        "Une méthode peut être appelée plusieurs fois."
+      ],
+      "bonnesReponses": [
+        "Une méthode peut avoir plusieurs paramètres.",
+        "Une méthode déclarée int doit retourner une valeur entière.",
+        "Une méthode peut être appelée plusieurs fois."
+      ]
     }
   ]
 }

@@ -1,3 +1,4 @@
+
 {
   "id": "niveau4",
   "titre": "Niveau 4 - Tableaux",
@@ -51,6 +52,85 @@
       "explication": "Le dernier élément est à la case length - 1, car on compte à partir de 0.",
       "texte": "int[] t = {4, 7, 9};\nint dernier = t[t.length ___ 1];",
       "reponses": [["-"]]
+    },
+    {
+      "id": "n4-q6",
+      "type": "QCM",
+      "enonce": "Comment modifier la deuxième valeur de ce tableau ? int[] nombres = {10, 20, 30};",
+      "points": 10,
+      "indice": "Attention, le premier élément porte l'indice 0.",
+      "explication": "Le deuxième élément se trouve à l'indice 1. On utilise nombres[1] = 50 pour modifier sa valeur.",
+      "propositions": [
+        "nombres[2] = 50;",
+        "nombres[1] = 50;",
+        "nombres[0] = 50;",
+        "nombres[3] = 50;"
+      ],
+      "bonnesReponses": ["nombres[1] = 50;"]
+    },
+    {
+      "id": "n4-q7",
+      "type": "QCM",
+      "enonce": "Quelle valeur retourne nombres.length si le tableau contient 8 éléments ?",
+      "points": 10,
+      "indice": "length donne le nombre total de cases, pas le dernier indice.",
+      "explication": "La propriété length retourne le nombre total d'éléments du tableau. Ici, elle vaut 8.",
+      "propositions": [
+        "7",
+        "8",
+        "9",
+        "0"
+      ],
+      "bonnesReponses": ["8"]
+    },
+    {
+      "id": "n4-q8",
+      "type": "QCM",
+      "enonce": "Que se passe-t-il si on essaie d'accéder à nombres[5] alors que le tableau contient seulement 5 éléments ?",
+      "points": 10,
+      "indice": "Les indices commencent à 0.",
+      "explication": "Un tableau de 5 éléments possède les indices de 0 à 4. Accéder à l'indice 5 provoque une ArrayIndexOutOfBoundsException.",
+      "propositions": [
+        "On récupère le dernier élément.",
+        "On obtient 0 automatiquement.",
+        "Une ArrayIndexOutOfBoundsException est déclenchée.",
+        "Le tableau s'agrandit automatiquement."
+      ],
+      "bonnesReponses": ["Une ArrayIndexOutOfBoundsException est déclenchée."]
+    },
+    {
+      "id": "n4-q9",
+      "type": "QCM",
+      "enonce": "Quelles affirmations concernant les tableaux en Java sont correctes ?",
+      "points": 10,
+      "indice": "Pense à leur taille et à ce qu'ils peuvent contenir.",
+      "explication": "La taille d'un tableau est fixée lors de sa création. Un tableau d'entiers peut contenir plusieurs valeurs de type int. Les tableaux peuvent aussi contenir des objets.",
+      "propositions": [
+        "La taille d'un tableau est fixée lors de sa création.",
+        "Un tableau int[] peut contenir des chaînes de caractères.",
+        "Les indices d'un tableau commencent à 0.",
+        "Un tableau peut contenir des objets."
+      ],
+      "bonnesReponses": [
+        "La taille d'un tableau est fixée lors de sa création.",
+        "Les indices d'un tableau commencent à 0.",
+        "Un tableau peut contenir des objets."
+      ]
+    },
+    {
+      "id": "n4-q10",
+      "type": "QCM",
+      "enonce": "Quel sera le résultat de ce code ? int[] valeurs = {2, 4, 6}; System.out.println(valeurs[0] + valeurs[2]);",
+      "points": 10,
+      "indice": "Repère les valeurs correspondant aux indices 0 et 2, puis additionne-les.",
+      "explication": "valeurs[0] vaut 2 et valeurs[2] vaut 6. Leur somme est donc 8.",
+      "propositions": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "bonnesReponses": ["8"]
     }
   ]
 }
