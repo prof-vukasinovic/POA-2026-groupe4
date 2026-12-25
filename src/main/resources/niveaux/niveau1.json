@@ -51,6 +51,96 @@
       "explication": "System.out.println affiche un texte puis passe à la ligne (print ne passe pas à la ligne). Chaque instruction se termine par un point-virgule.",
       "texte": "System.out.___(\"Bonjour\")___",
       "reponses": [["println", "print"], [";"]]
+    },
+    {
+      "id": "n1-q6",
+      "type": "QCM",
+      "enonce": "À quoi sert une variable dans un programme Java ?",
+      "points": 10,
+      "indice": "Pense à son rôle dans le stockage des informations.",
+      "explication": "Une variable permet de stocker une donnée dans un programme et de la réutiliser.",
+      "propositions": [
+        "À stocker une information",
+        "À créer automatiquement une classe",
+        "À supprimer le programme",
+        "À remplacer toutes les instructions"
+      ],
+      "bonnesReponses": [
+        "À stocker une information"
+      ]
+    },
+    {
+      "id": "n1-q7",
+      "type": "QCM",
+      "enonce": "Parmi ces propositions, quels noms peuvent être utilisés pour déclarer une variable Java ?",
+      "points": 10,
+      "indice": "Un nom de variable ne doit pas commencer par un chiffre ni contenir d'espace.",
+      "explication": "prenom, age2 et prixTotal sont des identifiants valides. En revanche, 2age commence par un chiffre et mon prix contient un espace.",
+      "propositions": [
+        "prenom",
+        "2age",
+        "age2",
+        "mon prix",
+        "prixTotal"
+      ],
+      "bonnesReponses": [
+        "prenom",
+        "age2",
+        "prixTotal"
+      ]
+    },
+    {
+      "id": "n1-q8",
+      "type": "QCM",
+      "enonce": "Quelle est la différence entre déclarer et initialiser une variable ?",
+      "points": 10,
+      "indice": "L'une consiste à créer la variable, l'autre à lui donner une première valeur.",
+      "explication": "Déclarer une variable consiste à préciser son type et son nom. L'initialiser consiste à lui attribuer une valeur.",
+      "propositions": [
+        "Déclarer signifie créer la variable, initialiser signifie lui donner une valeur.",
+        "Les deux mots désignent exactement la même opération.",
+        "Initialiser signifie supprimer une variable.",
+        "Déclarer signifie afficher une variable."
+      ],
+      "bonnesReponses": [
+        "Déclarer signifie créer la variable, initialiser signifie lui donner une valeur."
+      ]
+    },
+    {
+      "id": "n1-q9",
+      "type": "QCM",
+      "enonce": "On souhaite mémoriser le nombre de livres empruntés par un étudiant. Quelle déclaration est la plus adaptée ?",
+      "points": 10,
+      "indice": "Le nombre de livres est un nombre entier.",
+      "explication": "int est adapté pour représenter un nombre entier comme le nombre de livres empruntés.",
+      "propositions": [
+        "int nombreLivres = 4;",
+        "boolean nombreLivres = 4;",
+        "String nombreLivres = 4;",
+        "double nombreLivres = \"quatre\";"
+      ],
+      "bonnesReponses": [
+        "int nombreLivres = 4;"
+      ]
+    },
+    {
+      "id": "n1-q10",
+      "type": "QCM",
+      "enonce": "Quelles affirmations concernant les variables Java sont correctes ?",
+      "points": 10,
+      "indice": "Une variable possède un nom, un type et peut recevoir une valeur.",
+      "explication": "Une variable possède un nom et un type. Sa valeur peut être modifiée au cours du programme, si elle n'est pas déclarée final.",
+      "propositions": [
+        "Une variable possède un nom.",
+        "Une variable possède un type.",
+        "La valeur d'une variable peut être modifiée.",
+        "Toutes les variables doivent obligatoirement avoir le même nom."
+      ],
+      "bonnesReponses": [
+        "Une variable possède un nom.",
+        "Une variable possède un type.",
+        "La valeur d'une variable peut être modifiée."
+      ]
     }
   ]
 }
