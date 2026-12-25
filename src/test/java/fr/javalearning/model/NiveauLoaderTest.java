@@ -16,8 +16,9 @@ class NiveauLoaderTest {
         Niveau niveau = NiveauLoader.chargerNiveau("/niveaux/niveau1.json");
         assertNotNull(niveau);
         assertEquals("niveau1", niveau.getId());
-        assertEquals(5, niveau.getNbQuestions());
-        assertEquals(50, niveau.getScoreMax());
+        // 5 textes à trous + 5 QCM
+        assertEquals(10, niveau.getNbQuestions());
+        assertEquals(100, niveau.getScoreMax());
     }
 
     @Test
@@ -43,14 +44,17 @@ class NiveauLoaderTest {
 
     @Test
     void testChaqueNiveau() {
-        // chaque niveau : 5 exercices, 50 points, avec indice et explication
+        // chaque niveau : 5 textes à trous, avec indice et explication
         for (Niveau niveau : NiveauLoader.chargerTous()) {
-            assertEquals(5, niveau.getNbQuestions());
-            assertEquals(50, niveau.getScoreMax());
+            int nbTrous = 0;
             for (Question q : niveau.getQuestions()) {
+                if (q instanceof QuestionATrous) {
+                    nbTrous++;
+                }
                 assertFalse(q.getIndice().isEmpty());
                 assertFalse(q.getExplication().isEmpty());
             }
+            assertEquals(5, nbTrous);
         }
     }
 
