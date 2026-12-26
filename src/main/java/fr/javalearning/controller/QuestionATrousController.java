@@ -5,6 +5,7 @@ import java.util.*;
 
 import fr.javalearning.model.*;
 import fr.javalearning.view.QuestionATrousView;
+import fr.javalearning.service.ScoreService;
 
 // Réagit aux boutons de l'écran et compte les points
 public class QuestionATrousController implements ActionListener {
@@ -20,6 +21,7 @@ public class QuestionATrousController implements ActionListener {
     private int score = 0;
     private int scoreMax = 0;
 
+    private ScoreService scoreService = new ScoreService();
     private FinSerieListener finSerieListener;
 
     public QuestionATrousController(Niveau niveau, QuestionATrousView vue) {
@@ -80,7 +82,7 @@ public class QuestionATrousController implements ActionListener {
 
         if (question.verifierReponse(reponses)) {
             // bonne réponse
-            int points = calculerPoints();
+            int points = scoreService.calculerPoints(question, essai, indiceUtilise);
             score += points;
             vue.afficherMessage("Bravo ! +" + points + " points", QuestionATrousView.COULEUR_SUCCES);
             finirQuestion(resultats);
@@ -103,17 +105,6 @@ public class QuestionATrousController implements ActionListener {
         vue.colorerChamps(resultats);
         vue.afficherExplication(question.getExplication());
         vue.passerEnModeCorrection();
-    }
-
-    // sera remplacé par le ScoreService d'Ilham
-    private int calculerPoints() {
-        if (indiceUtilise) {
-            return 3;
-        }
-        if (essai == 2) {
-            return 5;
-        }
-        return 10;
     }
 
     // Bouton Indice
