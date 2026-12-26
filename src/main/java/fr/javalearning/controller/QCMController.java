@@ -2,6 +2,7 @@
 package fr.javalearning.controller;
 
 import fr.javalearning.model.QCM;
+import fr.javalearning.service.ScoreService;
 import fr.javalearning.view.QCMView;
 
 import java.util.ArrayList;
@@ -17,7 +18,9 @@ public class QCMController {
     private List<Integer> tentatives;
     private List<Boolean> questionsCorrigees;
     private List<Boolean> questionsReussies;
+    private List<Boolean> indicesUtilises;
 
+    private ScoreService scoreService;
     private int score;
 
     public QCMController(List<QCM> questions, QCMView view) {
@@ -26,17 +29,20 @@ public class QCMController {
         this.view = view;
         this.index = 0;
         this.score = 0;
+        this.scoreService = new ScoreService();
 
         reponsesSauvegardees = new ArrayList<>();
         tentatives = new ArrayList<>();
         questionsCorrigees = new ArrayList<>();
         questionsReussies = new ArrayList<>();
+        indicesUtilises = new ArrayList<>();
 
         for (int i = 0; i < questions.size(); i++) {
             reponsesSauvegardees.add(new ArrayList<>());
             tentatives.add(0);
             questionsCorrigees.add(false);
             questionsReussies.add(false);
+            indicesUtilises.add(false);
         }
 
         view.getBoutonValider().addActionListener(e -> verifierReponse());
@@ -112,7 +118,6 @@ public class QCMController {
         }
 
         reponsesSauvegardees.set(index, new ArrayList<>(reponses));
-
         tentatives.set(index, tentatives.get(index) + 1);
 
         QCM qcm = questions.get(index);
@@ -122,7 +127,11 @@ public class QCMController {
             questionsCorrigees.set(index, true);
             questionsReussies.set(index, true);
 
-            score += qcm.getPoints();
+            score += scoreService.calculerPoints(
+                    qcm,
+                    tentatives.get(index),
+                    indicesUtilises.get(index)
+            );
 
             afficherQuestionActuelle();
 
@@ -159,10 +168,17 @@ public class QCMController {
 
     private void afficherIndice() {
 
+        if (questionsCorrigees.get(index)) {
+            return;
+        }
+
         QCM qcm = questions.get(index);
 
         if (qcm.getIndice() != null && !qcm.getIndice().isEmpty()) {
+
+            indicesUtilises.set(index, true);
             view.afficherIndice(qcm.getIndice());
+
         } else {
             view.afficherIndice("Aucun indice disponible.");
         }
@@ -178,7 +194,6 @@ public class QCMController {
             );
 
             index++;
-
             afficherQuestionActuelle();
         }
     }
@@ -193,7 +208,6 @@ public class QCMController {
             );
 
             index--;
-
             afficherQuestionActuelle();
         }
     }
