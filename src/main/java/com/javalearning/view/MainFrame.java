@@ -1,5 +1,8 @@
 package com.javalearning.view;
 
+import fr.javalearning.controller.QuestionATrousController;
+import fr.javalearning.model.Niveau;
+import fr.javalearning.view.QuestionATrousView;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
@@ -43,5 +46,14 @@ public class MainFrame extends JFrame {
     /** Navigation : appelee par tous les boutons. */
     public void showPage(String name) {
         cardLayout.show(container, name);
+    }
+
+    // Ouvre les textes à trous d'un niveau
+    public void ouvrirTextesATrous(Niveau niveau) {
+        QuestionATrousView vue = new QuestionATrousView();
+        new QuestionATrousController(niveau, vue);
+        vue.addRetourListener(e -> showPage(Pages.PARCOURS));
+        addPage(Pages.TROUS, vue);
+        showPage(Pages.TROUS);
     }
 }
