@@ -1,10 +1,12 @@
 package fr.javalearning.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -100,4 +102,30 @@ public class GestionnaireUtilisateursTest {
 
 		assertNull(gestionnaire.getUtilisateurCourant());
 	}
+	
+	@Test
+    void reussiteEstAjouteeALUtilisateurConnecte() throws AuthentificationException {
+        gestionnaire.inscrire("alex", "1234");
+        gestionnaire.connecter("alex", "1234");
+
+        assertTrue(gestionnaire.enregistrerReussite("q1", 10));
+
+        assertEquals(10, gestionnaire.getUtilisateurCourant().getScoreTotal());
+    }
+
+    @Test
+    void memeQuestionNeRapportePasDeuxFois() throws AuthentificationException {
+        gestionnaire.inscrire("alex", "1234");
+        gestionnaire.connecter("alex", "1234");
+
+        gestionnaire.enregistrerReussite("q1", 10);
+
+        assertFalse(gestionnaire.enregistrerReussite("q1", 10));
+        assertEquals(10, gestionnaire.getUtilisateurCourant().getScoreTotal());
+    }
+
+    @Test
+    void rienNEstEnregistreSiPersonneNEstConnecte() {
+        assertFalse(gestionnaire.enregistrerReussite("q1", 10));
+    }
 }
