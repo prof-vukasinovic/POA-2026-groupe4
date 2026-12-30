@@ -1,4 +1,3 @@
-
 package fr.javalearning.view;
 
 import javax.swing.*;
@@ -19,6 +18,9 @@ public class QCMView extends JPanel {
     private JLabel labelEnonce;
     private JLabel labelResultat;
     private JLabel labelExplication;
+    private JLabel labelConsigne;
+    private JScrollPane defilement;
+    private JScrollPane bilan;
 
     private JPanel panelPropositions;
     private List<JCheckBox> cases;
@@ -28,6 +30,8 @@ public class QCMView extends JPanel {
     private JButton boutonIndice;
     private JButton boutonPrecedent;
     private JButton boutonSuivant;
+    private JButton boutonTerminer;
+    private JButton boutonRetour;
 
     private JProgressBar barreProgression;
 
@@ -113,7 +117,7 @@ public class QCMView extends JPanel {
         labelEnonce.setForeground(new Color(35, 45, 60));
         labelEnonce.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JLabel labelConsigne = new JLabel(
+        labelConsigne = new JLabel(
                 "Sélectionne la ou les bonnes réponses."
         );
         labelConsigne.setFont(new Font("Arial", Font.PLAIN, 14));
@@ -146,7 +150,7 @@ public class QCMView extends JPanel {
         carte.add(Box.createVerticalStrut(8));
         carte.add(labelExplication);
 
-        JScrollPane defilement = new JScrollPane(carte);
+        defilement = new JScrollPane(carte);
         defilement.setBorder(null);
         defilement.setHorizontalScrollBarPolicy(
                 JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
@@ -191,8 +195,18 @@ public class QCMView extends JPanel {
                 "Suivant", bleu, Color.WHITE
         );
 
+        boutonTerminer = creerBouton("Terminer", vert, Color.WHITE);
+        boutonTerminer.setEnabled(false);
+
+        boutonRetour = creerBouton(
+                "Retour", new Color(230, 235, 243), bleu
+        );
+
+        panelActions.add(boutonRetour, 0);
+
         panelNavigation.add(boutonPrecedent);
         panelNavigation.add(boutonSuivant);
+        panelNavigation.add(boutonTerminer);
 
         panelBas.add(panelActions, BorderLayout.WEST);
         panelBas.add(panelNavigation, BorderLayout.EAST);
@@ -225,10 +239,11 @@ public class QCMView extends JPanel {
             boolean correcte
     ) {
 
-        labelEnonce.setText(
-                "<html><div style='width:650px'>"
-                + qcm.getEnonce() + "</div></html>"
-        );
+        montrerBilan(null);
+
+        labelEnonce.setText(enHtml(qcm.getEnonce()));
+        labelConsigne.setVisible(true);
+        boutonIndice.setEnabled(!corrigee);
 
         labelProgression.setText(
                 "Question " + numero + " / " + total
@@ -420,6 +435,7 @@ public class QCMView extends JPanel {
         afficherResultat("Voici la correction.", false);
         afficherExplication(qcm.getExplication());
         boutonValider.setEnabled(false);
+        boutonIndice.setEnabled(false);
 
         revalidate();
         repaint();
@@ -448,10 +464,7 @@ public class QCMView extends JPanel {
         if (explication == null || explication.isEmpty()) {
             labelExplication.setText(" ");
         } else {
-            labelExplication.setText(
-                    "<html><div style='width:650px'>"
-                    + explication + "</div></html>"
-            );
+            labelExplication.setText(enHtml(explication));
         }
     }
 
@@ -471,8 +484,75 @@ public class QCMView extends JPanel {
         );
     }
 
-    public void afficherNiveau(int niveau) {
-        labelNiveau.setText("Niveau " + niveau);
+    public void afficherNiveau(String titreNiveau) {
+        labelNiveau.setText(titreNiveau);
+    }
+
+    // Echappe les caracteres speciaux : sans cela, "i < 4" est mal affiche
+    private String enHtml(String texte) {
+        String propre = texte.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;");
+        return "<html><div style='width:500px'>" + propre + "</div></html>";
+    }
+
+    public void afficherFinSerie(int score, int scoreMax, boolean reussi,
+            List<Boolean> reussites, java.util.function.IntConsumer revoir,
+            Runnable recommencer) {
+        montrerBilan(new BilanPanel(
+                score, scoreMax, reussi, reussites, revoir, recommencer));
+    }
+
+    // Remplace la carte question par le bilan (null = revenir à la question)
+    private void montrerBilan(BilanPanel nouveau) {
+        if (bilan != null) {
+            remove(bilan);
+        }
+        bilan = nouveau == null ? null : new JScrollPane(nouveau);
+        boolean question = nouveau == null;
+        defilement.setVisible(question);
+        add(question ? defilement : bilan, BorderLayout.CENTER);
+
+        for (JComponent c : new JComponent[] {boutonIndice, boutonValider,
+                boutonPrecedent, boutonSuivant, boutonTerminer, labelProgression}) {
+            c.setVisible(question);
+        }
+        revalidate();
+        repaint();
+    }
+
+    public void afficherAucunQCM() {
+        viderQuestion("Aucun QCM dans ce niveau.");
+        labelProgression.setText(" ");
+        afficherScore(0, 0);
+    }
+
+    private void viderQuestion(String message) {
+        labelEnonce.setText(message);
+        labelConsigne.setVisible(false);
+        panelPropositions.removeAll();
+        cases.clear();
+        cartesReponses.clear();
+        labelResultat.setText(" ");
+        labelExplication.setText(" ");
+        boutonValider.setEnabled(false);
+        boutonIndice.setEnabled(false);
+        activerNavigation(false, false);
+        activerFin(false);
+        revalidate();
+        repaint();
+    }
+
+    public void activerFin(boolean actif) {
+        boutonTerminer.setEnabled(actif);
+    }
+
+    public JButton getBoutonTerminer() {
+        return boutonTerminer;
+    }
+
+    public JButton getBoutonRetour() {
+        return boutonRetour;
     }
 
     public JButton getBoutonValider() {
