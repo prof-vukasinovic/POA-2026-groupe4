@@ -22,6 +22,8 @@ public class QCMController {
 
     private ScoreService scoreService;
     private int score;
+    
+    private ResultatListener resultatListener;
 
     public QCMController(List<QCM> questions, QCMView view) {
 
@@ -127,11 +129,13 @@ public class QCMController {
             questionsCorrigees.set(index, true);
             questionsReussies.set(index, true);
 
-            score += scoreService.calculerPoints(
+            int points = scoreService.calculerPoints(
                     qcm,
                     tentatives.get(index),
                     indicesUtilises.get(index)
             );
+            score += points;
+            notifierResultat(qcm, true, points);
 
             afficherQuestionActuelle();
 
@@ -143,6 +147,8 @@ public class QCMController {
 
             questionsCorrigees.set(index, true);
             questionsReussies.set(index, false);
+            
+            notifierResultat(qcm, false, 0);
 
             view.afficherCorrectionFinale(qcm);
 
@@ -209,6 +215,16 @@ public class QCMController {
 
             index--;
             afficherQuestionActuelle();
+        }
+    }
+    
+    public void setResultatListener(ResultatListener listener) {
+        this.resultatListener = listener;
+    }
+
+    private void notifierResultat(QCM qcm, boolean reussie, int points) {
+        if (resultatListener != null) {
+            resultatListener.questionTerminee(qcm, reussie, points);
         }
     }
 

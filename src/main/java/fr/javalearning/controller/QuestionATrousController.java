@@ -23,6 +23,8 @@ public class QuestionATrousController implements ActionListener {
 
     private ScoreService scoreService = new ScoreService();
     private FinSerieListener finSerieListener;
+    
+    private ResultatListener resultatListener;
 
     public QuestionATrousController(Niveau niveau, QuestionATrousView vue) {
         this.niveau = niveau;
@@ -84,6 +86,7 @@ public class QuestionATrousController implements ActionListener {
             // bonne réponse
             int points = scoreService.calculerPoints(question, essai, indiceUtilise);
             score += points;
+            notifierResultat(true, points);
             vue.afficherMessage("Bravo ! +" + points + " points", QuestionATrousView.COULEUR_SUCCES);
             finirQuestion(resultats);
 
@@ -96,6 +99,7 @@ public class QuestionATrousController implements ActionListener {
 
         } else {
             // 2e erreur : on montre la solution
+        	notifierResultat(false, 0);
             vue.afficherCorrection(question.getCorrection());
             finirQuestion(resultats);
         }
@@ -135,6 +139,16 @@ public class QuestionATrousController implements ActionListener {
 
     public void setFinSerieListener(FinSerieListener listener) {
         finSerieListener = listener;
+    }
+    
+    public void setResultatListener(ResultatListener listener) {
+        resultatListener = listener;
+    }
+
+    private void notifierResultat(boolean reussie, int points) {
+        if (resultatListener != null) {
+            resultatListener.questionTerminee(question, reussie, points);
+        }
     }
 
     public int getScore() {

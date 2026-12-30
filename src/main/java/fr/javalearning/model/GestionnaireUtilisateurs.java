@@ -84,6 +84,28 @@ public class GestionnaireUtilisateurs {
 		}
 		utilisateurCourant = null;
 	}
+	
+	/**
+	 * Enregistre la réussite d'un question par l'utilisateur connecté, puis sauvegarde
+	 * 
+	 * @param idQuestion id de la question réussie
+	 * @param points pts gagnés
+	 * @return true si les pts sont ajoutés, false si personne n'est connecté ou si la question a déjà été réussie
+	 */
+	public boolean enregistrerReussite(String idQuestion, int points) {
+        if (utilisateurCourant == null) {
+            LOGGER.warn("Résultat ignoré, aucun utilisateur connecté (question {})", idQuestion);
+            return false;
+        }
+        if (utilisateurCourant.aReussi(idQuestion)) {
+            return false;
+        }
+        utilisateurCourant.enregistrerReussite(idQuestion, points);
+        sauvegarder();
+        LOGGER.info("Question {} réussie par {} (+{} points)",
+                idQuestion, utilisateurCourant.getPseudo(), points);
+        return true;
+    }
 
 	/**
 	 * Sauvegarde tous les comptes : appelé après tout changement
