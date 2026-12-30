@@ -160,6 +160,14 @@ public class InscriptionView extends JPanel {
 	}
 
 	/**
+	 * @return le message d'erreur affiché, ou une chaîne de caractère vide s'il n'y
+	 *         en a pas
+	 */
+	public String getMessageErreur() {
+		return labelErreur.getText().trim();
+	}
+
+	/**
 	 * Affiche un message d'erreur sous les champs.
 	 *
 	 * @param message le message à afficher
