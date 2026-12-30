@@ -90,4 +90,14 @@ public class GestionnaireUtilisateursTest {
 
 		assertEquals("alex", relance.connecter("alex", "1234").getPseudo());
 	}
+
+	@Test
+	void deconnexionRetireLUtilisateurCourant() throws AuthentificationException {
+		gestionnaire.inscrire("alex", "1234");
+		gestionnaire.connecter("alex", "1234");
+
+		gestionnaire.deconnecter();
+
+		assertNull(gestionnaire.getUtilisateurCourant());
+	}
 }
