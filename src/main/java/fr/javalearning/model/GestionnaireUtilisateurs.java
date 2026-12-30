@@ -76,17 +76,27 @@ public class GestionnaireUtilisateurs {
 	}
 
 	/**
+	 * S'il y a un utilisateur courant, il est déconnecté
+	 */
+	public void deconnecter() {
+		if (utilisateurCourant != null) {
+			LOGGER.info("Déconnexion de {}", utilisateurCourant.getPseudo());
+		}
+		utilisateurCourant = null;
+	}
+
+	/**
 	 * Sauvegarde tous les comptes : appelé après tout changement
 	 */
 	public void sauvegarder() {
 		repository.sauvegarder(comptes);
 	}
 
-	/** 
+	/**
 	 * Lève Authentification Exception si le pseudo ou le mdp est/sont vide ou null
 	 * 
 	 * @param pseudo pseudo à vérifier
-	 * @param mdp mdp à vérifier
+	 * @param mdp    mdp à vérifier
 	 * @throws AuthentificationException Exception créée pour gérer ce cas
 	 */
 	private void verifierChampsRemplis(String pseudo, String mdp) throws AuthentificationException {
