@@ -1,4 +1,3 @@
-
 package fr.javalearning.view;
 
 import javax.swing.JFrame;
@@ -7,11 +6,7 @@ import javax.swing.SwingUtilities;
 import fr.javalearning.controller.QCMController;
 import fr.javalearning.model.Niveau;
 import fr.javalearning.model.NiveauLoader;
-import fr.javalearning.model.QCM;
-import fr.javalearning.model.Question;
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class QCMPreview {
 
@@ -26,23 +21,9 @@ public class QCMPreview {
                 return;
             }
 
-            List<QCM> questionsQCM = new ArrayList<>();
-
-            for (Question question : niveau.getQuestions()) {
-
-                if (question instanceof QCM) {
-                    questionsQCM.add((QCM) question);
-                }
-            }
-
-            if (questionsQCM.isEmpty()) {
-                System.out.println("Aucun QCM trouvé.");
-                return;
-            }
-
             QCMView view = new QCMView();
 
-            new QCMController(questionsQCM, view);
+            new QCMController(niveau, view);
 
             JFrame fenetre = new JFrame("Java Learning - Partie QCM");
 

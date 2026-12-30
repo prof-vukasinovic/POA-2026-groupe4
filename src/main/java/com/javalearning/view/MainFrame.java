@@ -1,7 +1,9 @@
 package com.javalearning.view;
 
+import fr.javalearning.controller.QCMController;
 import fr.javalearning.controller.QuestionATrousController;
 import fr.javalearning.model.Niveau;
+import fr.javalearning.view.QCMView;
 import fr.javalearning.view.QuestionATrousView;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -46,6 +48,18 @@ public class MainFrame extends JFrame {
     /** Navigation : appelee par tous les boutons. */
     public void showPage(String name) {
         cardLayout.show(container, name);
+    }
+
+
+
+    // Ouvre les QCM d'un niveau ; retourne le contrôleur pour brancher les écouteurs
+    public QCMController ouvrirQCM(Niveau niveau) {
+        QCMView vue = new QCMView();
+        QCMController controleur = new QCMController(niveau, vue);
+        vue.getBoutonRetour().addActionListener(e -> showPage(Pages.PARCOURS));
+        addPage(Pages.QCM, vue);
+        showPage(Pages.QCM);
+        return controleur;
     }
 
     // Ouvre les textes à trous d'un niveau

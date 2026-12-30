@@ -1,7 +1,10 @@
 
 package fr.javalearning.controller;
 
+import fr.javalearning.model.Niveau;
 import fr.javalearning.model.QCM;
+import fr.javalearning.model.Question;
+import fr.javalearning.model.ResultatExercice;
 import fr.javalearning.service.ScoreService;
 import fr.javalearning.view.QCMView;
 
@@ -24,6 +27,26 @@ public class QCMController {
     private int score;
     
     private ResultatListener resultatListener;
+    private FinSerieListener finSerieListener;
+    private String idNiveau = "";
+    private boolean serieNotifiee = false;
+
+    public QCMController(Niveau niveau, QCMView view) {
+        this(filtrerQCM(niveau), view);
+        this.idNiveau = niveau.getId();
+        view.afficherNiveau(niveau.getTitre());
+    }
+
+    // On garde seulement les QCM du niveau (pas les textes a trous)
+    private static List<QCM> filtrerQCM(Niveau niveau) {
+        List<QCM> qcms = new ArrayList<>();
+        for (Question question : niveau.getQuestions()) {
+            if (question instanceof QCM) {
+                qcms.add((QCM) question);
+            }
+        }
+        return qcms;
+    }
 
     public QCMController(List<QCM> questions, QCMView view) {
 
@@ -51,8 +74,13 @@ public class QCMController {
         view.getBoutonIndice().addActionListener(e -> afficherIndice());
         view.getBoutonPrecedent().addActionListener(e -> questionPrecedente());
         view.getBoutonSuivant().addActionListener(e -> questionSuivante());
+        view.getBoutonTerminer().addActionListener(e -> terminerSerie());
 
-        afficherQuestionActuelle();
+        if (questions.isEmpty()) {
+            view.afficherAucunQCM();
+        } else {
+            afficherQuestionActuelle();
+        }
     }
 
     private void afficherQuestionActuelle() {
@@ -88,6 +116,50 @@ public class QCMController {
                 index > 0,
                 index < questions.size() - 1
         );
+
+        activerFinSiComplet();
+    }
+
+    private void activerFinSiComplet() {
+        view.activerFin(calculerQuestionsTerminees() == questions.size());
+    }
+
+    private void terminerSerie() {
+        ResultatExercice resultat = new ResultatExercice(
+                idNiveau, "QCM", score, calculerScoreMax()
+        );
+
+        view.afficherFinSerie(score, resultat.scoreMax(), resultat.estReussi(),
+                questionsReussies, this::revoirQuestion, this::recommencer);
+
+        // on ne prévient qu'une fois, même si on revient sur le bilan
+        if (finSerieListener != null && !serieNotifiee) {
+            serieNotifiee = true;
+            finSerieListener.serieTerminee(resultat);
+        }
+    }
+
+    private void revoirQuestion(int numero) {
+        index = numero;
+        afficherQuestionActuelle();
+    }
+
+    private void recommencer() {
+        for (int i = 0; i < questions.size(); i++) {
+            reponsesSauvegardees.set(i, new ArrayList<>());
+            tentatives.set(i, 0);
+            questionsCorrigees.set(i, false);
+            questionsReussies.set(i, false);
+            indicesUtilises.set(i, false);
+        }
+        index = 0;
+        score = 0;
+        serieNotifiee = false;
+        afficherQuestionActuelle();
+    }
+
+    public void setFinSerieListener(FinSerieListener listener) {
+        this.finSerieListener = listener;
     }
 
     private int calculerQuestionsTerminees() {
@@ -158,6 +230,7 @@ public class QCMController {
                     calculerQuestionsTerminees(),
                     questions.size()
             );
+            activerFinSiComplet();
         }
     }
 
