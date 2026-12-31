@@ -3,76 +3,93 @@ package fr.javalearning.view;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
+import fr.javalearning.controller.ProfilController;
 import fr.javalearning.controller.UtilisateurController;
 import fr.javalearning.controller.UtilisateurNavigationListener;
 import fr.javalearning.model.GestionnaireUtilisateurs;
 import fr.javalearning.model.JsonUtilisateurRepository;
+import fr.javalearning.model.Niveau;
+import fr.javalearning.model.NiveauLoader;
+import fr.javalearning.model.Question;
 import fr.javalearning.model.Utilisateur;
+import fr.javalearning.service.ProgressionService;
 
 /**
  * Classe de test pour essayer le circuit de création d'un compte, connection, puis déconnection. Les comptes créés restent en mémoire même lorsque la fenêtre est fermée
  */
 public class UtilisateurPreview {
 	public static void main(String[] args) {
-		SwingUtilities.invokeLater(() -> {
-			Path fichier = Path.of(System.getProperty("java.io.tmpdir"), "preview-utilisateurs.json");
-			GestionnaireUtilisateurs gestionnaire = new GestionnaireUtilisateurs(
-					new JsonUtilisateurRepository(fichier));
+        SwingUtilities.invokeLater(() -> {
+            Path fichier = Path.of(System.getProperty("java.io.tmpdir"), "preview-utilisateurs.json");
+            GestionnaireUtilisateurs gestionnaire =
+                    new GestionnaireUtilisateurs(new JsonUtilisateurRepository(fichier));
+            List<Niveau> niveaux = NiveauLoader.chargerTous();
+            ProgressionService progression = new ProgressionService(gestionnaire, niveaux);
 
-			ConnexionView connexionView = new ConnexionView();
-			InscriptionView inscriptionView = new InscriptionView();
+            ConnexionView connexionView = new ConnexionView();
+            InscriptionView inscriptionView = new InscriptionView();
+            ProfilView profilView = new ProfilView();
 
-			JLabel bienvenue = new JLabel("", SwingConstants.CENTER);
-			JButton boutonDeconnexion = new JButton("Se déconnecter");
-			JPanel accueil = new JPanel(new BorderLayout());
-			accueil.add(bienvenue, BorderLayout.CENTER);
-			accueil.add(boutonDeconnexion, BorderLayout.SOUTH);
+            CardLayout cartes = new CardLayout();
+            JPanel conteneur = new JPanel(cartes);
+            conteneur.add(connexionView, "connexion");
+            conteneur.add(inscriptionView, "inscription");
+            conteneur.add(profilView, "profil");
 
-			CardLayout cartes = new CardLayout();
-			JPanel conteneur = new JPanel(cartes);
-			conteneur.add(connexionView, "connexion");
-			conteneur.add(inscriptionView, "inscription");
-			conteneur.add(accueil, "accueil");
+            UtilisateurController utilisateurController = new UtilisateurController(
+                    gestionnaire, connexionView, inscriptionView,
+                    new UtilisateurNavigationListener() {
+                        @Override
+                        public void connexionReussie(Utilisateur utilisateur) {
+                            cartes.show(conteneur, "profil");
+                        }
 
-			UtilisateurController controleur = new UtilisateurController(gestionnaire, connexionView, inscriptionView,
-					new UtilisateurNavigationListener() {
-						@Override
-						public void connexionReussie(Utilisateur utilisateur) {
-							bienvenue.setText("Bienvenue " + utilisateur.getPseudo() + " !");
-							cartes.show(conteneur, "accueil");
-						}
+                        @Override
+                        public void deconnexionEffectuee() {
+                            cartes.show(conteneur, "connexion");
+                        }
 
-						@Override
-						public void deconnexionEffectuee() {
-							cartes.show(conteneur, "connexion");
-						}
+                        @Override
+                        public void versInscription() {
+                            cartes.show(conteneur, "inscription");
+                        }
 
-						@Override
-						public void versInscription() {
-							cartes.show(conteneur, "inscription");
-						}
+                        @Override
+                        public void versConnexion() {
+                            cartes.show(conteneur, "connexion");
+                        }
+                    });
+            new ProfilController(gestionnaire, progression, profilView, utilisateurController);
+            profilView.ajouterRetourListener(e -> System.out.println("Retour au menu"));
 
-						@Override
-						public void versConnexion() {
-							cartes.show(conteneur, "connexion");
-						}
-					});
-			boutonDeconnexion.addActionListener(e -> controleur.deconnexion());
+            // Bouton de test : simule la réussite de la question suivante du niveau 1
+            AtomicInteger suivante = new AtomicInteger();
+            JButton simuler = new JButton("Simuler une question réussie (niveau 1, +10 pts)");
+            simuler.addActionListener(e -> {
+                List<Question> questions = niveaux.get(0).getQuestions();
+                if (suivante.get() < questions.size()) {
+                    gestionnaire.enregistrerReussite(questions.get(suivante.getAndIncrement()).getId(), 10);
+                }
+            });
 
-			JFrame fenetre = new JFrame("Java Learning - Comptes");
-			fenetre.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-			fenetre.setContentPane(conteneur);
-			fenetre.setSize(850, 600);
-			fenetre.setLocationRelativeTo(null);
-			fenetre.setVisible(true);
-		});
-	}
+            JPanel racine = new JPanel(new BorderLayout());
+            racine.add(conteneur, BorderLayout.CENTER);
+            racine.add(simuler, BorderLayout.SOUTH);
+
+            JFrame fenetre = new JFrame("Java Learning - Comptes");
+            fenetre.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            fenetre.setContentPane(racine);
+            fenetre.setSize(850, 650);
+            fenetre.setLocationRelativeTo(null);
+            fenetre.setVisible(true);
+        });
+    }
 }
