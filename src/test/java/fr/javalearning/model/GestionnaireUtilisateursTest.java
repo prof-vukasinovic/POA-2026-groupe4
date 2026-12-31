@@ -8,6 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -127,5 +130,44 @@ public class GestionnaireUtilisateursTest {
     @Test
     void rienNEstEnregistreSiPersonneNEstConnecte() {
         assertFalse(gestionnaire.enregistrerReussite("q1", 10));
+    }
+    
+    @Test
+    void lesEcouteursSontPrevenusDeLaConnexionEtDeLaDeconnexion() throws AuthentificationException {
+        List<Utilisateur> recus = new ArrayList<>();
+        gestionnaire.ajouterListener(recus::add);
+        gestionnaire.inscrire("alex", "1234");
+
+        gestionnaire.connecter("alex", "1234");
+        gestionnaire.deconnecter();
+
+        assertEquals(2, recus.size());
+        assertEquals("alex", recus.get(0).getPseudo());
+        assertNull(recus.get(1));
+    }
+
+    @Test
+    void lesEcouteursSontPrevenusQuandLeScoreChange() throws AuthentificationException {
+        List<Utilisateur> recus = new ArrayList<>();
+        gestionnaire.inscrire("alex", "1234");
+        gestionnaire.connecter("alex", "1234");
+        gestionnaire.ajouterListener(recus::add);
+
+        gestionnaire.enregistrerReussite("q1", 10);
+
+        assertEquals(1, recus.size());
+    }
+
+    @Test
+    void unEcouteurRetireNEstPlusPrevenu() throws AuthentificationException {
+        List<Utilisateur> recus = new ArrayList<>();
+        SessionListener listener = recus::add;
+        gestionnaire.ajouterListener(listener);
+        gestionnaire.retirerListener(listener);
+        gestionnaire.inscrire("alex", "1234");
+
+        gestionnaire.connecter("alex", "1234");
+
+        assertTrue(recus.isEmpty());
     }
 }

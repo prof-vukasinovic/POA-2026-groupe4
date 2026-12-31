@@ -14,6 +14,7 @@ public class GestionnaireUtilisateurs {
 	private final UtilisateurRepository repository;
 	private final List<Utilisateur> comptes;
 	private Utilisateur utilisateurCourant;
+	private final List<SessionListener> listeners = new ArrayList<>();
 
 	/**
 	 * Charge les comptes existants depuis le stockage
@@ -64,6 +65,7 @@ public class GestionnaireUtilisateurs {
 			throw new AuthentificationException("Pseudo ou mot de passe incorrect.");
 		}
 		utilisateurCourant = utilisateur;
+		notifierListeners(); //on informe les écouteurs qu'on a changé d'utilisateur
 		LOGGER.info("Connexion de {}", utilisateur.getPseudo());
 		return utilisateur;
 	}
@@ -78,12 +80,14 @@ public class GestionnaireUtilisateurs {
 	/**
 	 * S'il y a un utilisateur courant, il est déconnecté
 	 */
-	public void deconnecter() {
-		if (utilisateurCourant != null) {
-			LOGGER.info("Déconnexion de {}", utilisateurCourant.getPseudo());
-		}
-		utilisateurCourant = null;
-	}
+    public void deconnecter() {
+        if (utilisateurCourant == null) {
+            return;
+        }
+        LOGGER.info("Déconnexion de {}", utilisateurCourant.getPseudo());
+        utilisateurCourant = null;
+        notifierListeners(); //écouteurs informés
+    }
 	
 	/**
 	 * Enregistre la réussite d'un question par l'utilisateur connecté, puis sauvegarde
@@ -102,6 +106,7 @@ public class GestionnaireUtilisateurs {
         }
         utilisateurCourant.enregistrerReussite(idQuestion, points);
         sauvegarder();
+        notifierListeners(); //écouteurs informés
         LOGGER.info("Question {} réussie par {} (+{} points)",
                 idQuestion, utilisateurCourant.getPseudo(), points);
         return true;
@@ -142,4 +147,31 @@ public class GestionnaireUtilisateurs {
 		}
 		return null;
 	}
+	
+	/**
+	 * Ajoute un écouteur aux changements de session
+	 * 
+	 * @param listener écouteur à prévenir
+	 */
+	public void ajouterListener(SessionListener listener) {
+        listeners.add(listener);
+    }
+	
+	/**
+	 * Enlève un écouteur
+	 * 
+	 * @param listener écouteur à retirer
+	 */
+	public void retirerListener(SessionListener listener) {
+        listeners.remove(listener);
+    }
+	
+	/**
+	 * informe tous les listeners qu'il y a un changement d'utilisateur
+	 */
+	private void notifierListeners() {
+        for (SessionListener listener : new ArrayList<>(listeners)) {
+            listener.utilisateurChange(utilisateurCourant);
+        }
+    }
 }
