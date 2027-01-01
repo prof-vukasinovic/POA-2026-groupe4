@@ -6,6 +6,15 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+
+import fr.javalearning.model.JsonUtilisateurRepository;
+import fr.javalearning.model.Niveau;
+import fr.javalearning.model.NiveauLoader;
+import fr.javalearning.model.Question;
+import fr.javalearning.model.ResultatExercice;
+import fr.javalearning.model.Utilisateur;
+import fr.javalearning.view.ClassementPanel.Entree;
+
 import java.awt.BorderLayout;
 import java.util.Comparator;
 import java.util.List;
@@ -31,10 +40,49 @@ public class ClassementPanel extends JPanel {
         retour.addActionListener(e -> frame.showPage(Pages.MENU));
         add(retour, BorderLayout.SOUTH);
 
-        // Donnees factices pour tester l'affichage
-        rafraichir(List.of(new Entree("Lucas", 6, 540), new Entree("Thomas", 1, 85),
-                new Entree("Emma", 5, 425)));
+    
+         // [Ilham] 
+        // On relit les comptes a chaque affichage, pour avoir les scores a jour
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                chargerJoueurs();
+            }
+        });
+        // [Ilham] FIN
     }
+
+    // [Ilham]  nouvelles methodes (vrais joueurs et niveaux reussis)
+    private void chargerJoueurs() {
+        List<Utilisateur> joueurs =
+                new JsonUtilisateurRepository(JsonUtilisateurRepository.cheminParDefaut()).charger();
+        rafraichir(creerEntrees(joueurs, NiveauLoader.chargerTous()));
+    }
+
+    static List<Entree> creerEntrees(List<Utilisateur> joueurs, List<Niveau> niveaux) {
+        return joueurs.stream()
+                .map(u -> new Entree(u.getPseudo(), compterNiveauxReussis(u, niveaux), u.getScoreTotal()))
+                .toList();
+    }
+
+    // Meme regle que ProgressionService : au moins 60 % des questions du niveau
+    private static int compterNiveauxReussis(Utilisateur joueur, List<Niveau> niveaux) {
+        int reussis = 0;
+        for (Niveau niveau : niveaux) {
+            long questions = niveau.getQuestions().stream()
+                    .map(Question::getId)
+                    .filter(joueur::aReussi)
+                    .count();
+            if (niveau.getNbQuestions() > 0
+                    && questions * 100 / niveau.getNbQuestions() >= ResultatExercice.SEUIL_REUSSITE) {
+                reussis++;
+            }
+        }
+        return reussis;
+    }
+
+    // [Ilham] FIN
+
 
     /** Trie par score decroissant et remplit le tableau. */
     public void rafraichir(List<Entree> entrees) {
