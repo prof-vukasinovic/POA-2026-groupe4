@@ -1,8 +1,10 @@
 package fr.javalearning;
 
-public class Main {
+import fr.javalearning.view.MainFrame;
+import javax.swing.SwingUtilities;
 
+public class Main {
     public static void main(String[] args) {
-        System.out.println("Bienvenue dans JavaLearning !");
+        SwingUtilities.invokeLater(() -> new MainFrame().setVisible(true));
     }
 }

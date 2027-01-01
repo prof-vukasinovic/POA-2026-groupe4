@@ -1,4 +1,4 @@
-package com.javalearning.view;
+package fr.javalearning.view;
 
 /** Noms des pages du CardLayout. Tout le groupe utilise ces constantes. */
 public final class Pages {

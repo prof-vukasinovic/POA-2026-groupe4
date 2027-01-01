@@ -1,4 +1,4 @@
-package com.javalearning.view;
+package fr.javalearning.view;
 
 import fr.javalearning.controller.QCMController;
 import fr.javalearning.controller.QuestionATrousController;

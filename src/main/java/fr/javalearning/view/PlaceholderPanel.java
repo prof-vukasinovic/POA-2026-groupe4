@@ -1,4 +1,4 @@
-package com.javalearning.view;
+package fr.javalearning.view;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
