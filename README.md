@@ -1,6 +1,14 @@
 # POA-2026-groupe4
 Groupe n°4 : Taha, Alexandre, Ramakichenane, Ilham
 
+##Lancer Java Learning
+1. Prérequis : Avoir au moins la version 17 de Java
+2. Télécharger java-learning.jar dans l'onget Releases du dépôt Git
+3. Lancer le .jar avec java -jar java-learning.jar
+
+Cela affiche une page d'accueil avec 3 boutons : chacun ouvre une partie de l'application dans une nouvelle fenêtre. Fermer l'accueil arrête l'application.
+Les trois parties sont séparées : les résultats aux exercices ne sont pas reliés aux comptes.
+
 ## Textes à trous (Rama)
 
 L'utilisateur complète un bout de code avec des cases vides. Il a 2 essais et un indice par question.
