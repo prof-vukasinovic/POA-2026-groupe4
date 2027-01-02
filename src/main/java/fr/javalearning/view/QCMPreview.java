@@ -1,5 +1,7 @@
 package fr.javalearning.view;
 
+import java.util.Arrays;
+import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -7,6 +9,7 @@ import javax.swing.SwingUtilities;
 import fr.javalearning.controller.QCMController;
 import fr.javalearning.model.Niveau;
 import fr.javalearning.model.NiveauLoader;
+import fr.javalearning.model.QCM;
 
 /** Lance la partie QCM seule : choix du niveau, puis la série de questions. */
 public class QCMPreview {
@@ -16,20 +19,29 @@ public class QCMPreview {
     }
 
     private static void choisirNiveau() {
-        Object[] niveaux = NiveauLoader.chargerTous().toArray();
+        List<Niveau> niveaux = NiveauLoader.chargerTous();
 
-        if (niveaux.length == 0) {
+        if (niveaux.isEmpty()) {
             System.out.println("Aucun niveau trouvé.");
             return;
         }
 
-        Niveau niveau = (Niveau) JOptionPane.showInputDialog(
-                null, "Choisis un niveau :", "Exercices QCM",
-                JOptionPane.QUESTION_MESSAGE, null, niveaux, niveaux[0]);
+        // Libellés avec le nombre de QCM seulement (pas les textes à trous)
+        String[] libelles = new String[niveaux.size()];
+        for (int i = 0; i < libelles.length; i++) {
+            Niveau n = niveaux.get(i);
+            libelles[i] = n.getTitre();
+        }
 
-        if (niveau == null) { // l'utilisateur a annulé
+        Object choix = JOptionPane.showInputDialog(
+                null, "Choisis un niveau :", "Exercices QCM",
+                JOptionPane.QUESTION_MESSAGE, null, libelles, libelles[0]);
+
+        if (choix == null) { // l'utilisateur a annulé
             return;
         }
+
+        Niveau niveau = niveaux.get(Arrays.asList(libelles).indexOf(choix));
 
         QCMView view = new QCMView();
         new QCMController(niveau, view);
