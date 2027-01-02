@@ -21,7 +21,7 @@ public class QuestionATrousPreview {
         JFrame fenetre = new JFrame("Textes à trous");
         fenetre.setContentPane(vue);
         fenetre.setSize(850, 550);
-        fenetre.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        fenetre.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         // le bouton Retour ferme la fenêtre
         vue.addRetourListener(e -> fenetre.dispose());

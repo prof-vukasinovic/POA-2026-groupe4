@@ -1,5 +1,11 @@
 package fr.javalearning.view;
 
+import java.awt.BorderLayout;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.util.Comparator;
+import java.util.List;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -13,11 +19,6 @@ import fr.javalearning.model.NiveauLoader;
 import fr.javalearning.model.Question;
 import fr.javalearning.model.ResultatExercice;
 import fr.javalearning.model.Utilisateur;
-import fr.javalearning.view.ClassementPanel.Entree;
-
-import java.awt.BorderLayout;
-import java.util.Comparator;
-import java.util.List;
 
 /** Page 09 de la maquette : classement local trie par score decroissant. */
 public class ClassementPanel extends JPanel {

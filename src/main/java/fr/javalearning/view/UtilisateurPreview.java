@@ -2,7 +2,6 @@ package fr.javalearning.view;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -28,9 +27,8 @@ import fr.javalearning.service.ProgressionService;
 public class UtilisateurPreview {
 	public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            Path fichier = Path.of(System.getProperty("java.io.tmpdir"), "preview-utilisateurs.json");
-            GestionnaireUtilisateurs gestionnaire =
-                    new GestionnaireUtilisateurs(new JsonUtilisateurRepository(fichier));
+        	GestionnaireUtilisateurs gestionnaire = new GestionnaireUtilisateurs(
+        	        new JsonUtilisateurRepository(JsonUtilisateurRepository.cheminParDefaut())); //les comptes seront sauvegardés dans ~/.java-learning/utilisateurs.json
             List<Niveau> niveaux = NiveauLoader.chargerTous();
             ProgressionService progression = new ProgressionService(gestionnaire, niveaux);
 
@@ -68,7 +66,10 @@ public class UtilisateurPreview {
                         }
                     });
             new ProfilController(gestionnaire, progression, profilView, utilisateurController);
-            profilView.ajouterRetourListener(e -> System.out.println("Retour au menu"));
+            
+            JFrame fenetre = new JFrame("Java Learning - Comptes");
+            
+            profilView.ajouterRetourListener(e -> fenetre.dispose()); //ferme la preview
 
             // Bouton de test : simule la réussite de la question suivante du niveau 1
             AtomicInteger suivante = new AtomicInteger();
@@ -84,7 +85,6 @@ public class UtilisateurPreview {
             racine.add(conteneur, BorderLayout.CENTER);
             racine.add(simuler, BorderLayout.SOUTH);
 
-            JFrame fenetre = new JFrame("Java Learning - Comptes");
             fenetre.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             fenetre.setContentPane(racine);
             fenetre.setSize(850, 650);
